@@ -74,5 +74,5 @@ document.getElementById("secret-form").addEventListener("submit", event => {
   const message = document.getElementById("secret-message");
   message.textContent = valid ? "ACCESS GRANTED. DOCUMENT DECRYPTED." : "ACCESS DENIED. INVALID CODE.";
   message.style.color = valid ? "#8ce4ae" : "#e77b9e";
-  if (valid) document.getElementById("secret-file").hidden = false;
+  document.getElementById("secret-file").hidden = !valid;
 });
