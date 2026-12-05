@@ -76,3 +76,39 @@ document.getElementById("secret-form").addEventListener("submit", event => {
   message.style.color = valid ? "#8ce4ae" : "#e77b9e";
   document.getElementById("secret-file").hidden = !valid;
 });
+
+
+// Public page-view counter. One hit per browser tab session; refreshes read the total only.
+const visitorCount = document.getElementById("visitor-count");
+const visitorSessionKey = "infinadow_counter_session_v1";
+async function loadVisitorCount() {
+  if (!visitorCount) return;
+  const base = "https://abacus.jasoncameron.dev";
+  const namespace = "infinadow-m627jygzch-pixel";
+  const key = "homepage-visits";
+  try {
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(visitorSessionKey) === "1";
+    } catch (_) {}
+    const action = alreadyCounted ? "get" : "hit";
+    const response = await fetch(`${base}/${action}/${namespace}/${key}`, {
+      method: "GET",
+      mode: "cors",
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("Counter service unavailable");
+    const data = await response.json();
+    const total = Number(data.value);
+    if (!Number.isFinite(total)) throw new Error("Invalid counter response");
+    if (!alreadyCounted) {
+      try { sessionStorage.setItem(visitorSessionKey, "1"); } catch (_) {}
+    }
+    visitorCount.textContent = new Intl.NumberFormat("ru-RU").format(total);
+  } catch (_) {
+    visitorCount.textContent = "UNAVAILABLE";
+    const dot = document.querySelector(".counter-dot");
+    if (dot) dot.style.background = "#d99a65";
+  }
+}
+loadVisitorCount();
