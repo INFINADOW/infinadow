@@ -16,3 +16,21 @@
 .art-lightbox p{color:#f4d8e8;font-size:12px;letter-spacing:2px;text-align:center}
 .lightbox-close{position:absolute;top:18px;right:20px;border:1px solid #754362;background:#1a101d;color:#fff;padding:11px 15px;cursor:pointer}
 @media(max-width:600px){.gallery-tile{min-height:145px}.art-lightbox{padding:12px}}
+
+
+/* Empty gallery state */
+.gallery-empty {
+  min-height: 220px;
+  padding: 42px 28px;
+  margin-top: 24px;
+  border: 1px dashed rgba(255,255,255,.18);
+  background: rgba(255,255,255,.025);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.gallery-empty h3 { margin: 0; }
+.gallery-empty p { max-width: 620px; margin: 0; }
