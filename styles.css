@@ -4,3 +4,15 @@
 @media(max-width:600px){.hero{min-height:360px;padding:43px 22px}.orb-one{right:-140px}.feature-grid,.character-grid{grid-template-columns:1fr}.character-card .muted{min-height:0}.gallery-tile{min-height:140px}.content{padding:25px 16px 38px}.version{font-size:8px}.nav{padding-left:8px}.nav-btn{padding:10px}.status-right{font-size:8px}}
 
 .submission-panel{margin-top:24px;padding:22px;border:1px solid #57334e;border-radius:8px;background:linear-gradient(145deg,#1b1220,#100c15)}.submission-panel h3{margin:10px 0}.submission-link{display:inline-block;margin-top:12px;text-decoration:none}.submission-warning{margin:16px 0 0;color:#9e8d9f;font-size:10px;line-height:1.7}.visitor-counter{display:flex;justify-content:center;align-items:center;gap:8px;margin:17px auto 12px;color:#a997ad;font-size:9px;letter-spacing:2px}.visitor-counter strong{color:#f0b5d0;font:700 12px ui-monospace,monospace;letter-spacing:1px}.counter-dot{width:6px;height:6px;border-radius:50%;background:#8ce4ae;box-shadow:0 0 9px #8ce4ae}
+
+/* Original gallery artwork cards */
+.gallery-tile{padding:0;border:1px solid #49334f;background:#100b16;cursor:zoom-in;min-height:190px}
+.gallery-tile img{transition:transform .45s ease,filter .45s ease}
+.gallery-tile:hover img{transform:scale(1.055);filter:brightness(1.12)}
+.gallery-tile span{position:relative;z-index:2;padding:14px;text-shadow:0 2px 12px #000}
+.art-lightbox{position:fixed;inset:0;z-index:30;background:#050409ed;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.art-lightbox[hidden]{display:none}
+.art-lightbox img{display:block;max-width:min(100%,1000px);max-height:78vh;object-fit:contain;border:1px solid #65405f;box-shadow:0 0 50px #9c3d7550}
+.art-lightbox p{color:#f4d8e8;font-size:12px;letter-spacing:2px;text-align:center}
+.lightbox-close{position:absolute;top:18px;right:20px;border:1px solid #754362;background:#1a101d;color:#fff;padding:11px 15px;cursor:pointer}
+@media(max-width:600px){.gallery-tile{min-height:145px}.art-lightbox{padding:12px}}
