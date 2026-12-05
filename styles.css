@@ -185,3 +185,19 @@ footer small{font:9px var(--mono);color:#697080;letter-spacing:.12em}
 .contact-card>a{font:12px var(--mono);overflow-wrap:anywhere}
 .footer-contact{margin:12px auto 0;font:10px var(--mono);overflow-wrap:anywhere}
 @media(max-width:700px){.about-grid{grid-template-columns:1fr}.submission-alt{margin-left:0;display:block;width:max-content}.submission-guide ol{padding-left:19px}}
+
+
+/* Prominent homepage art-submission panel */
+.home-submission{max-width:1120px;margin:26px auto 0;padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:28px;border:1px solid #70404d;border-top:2px solid var(--red);background:linear-gradient(115deg,#1b131c,#11141c 68%);box-shadow:0 14px 38px #0004}
+.home-submission-main h2{margin:10px 0;font-size:clamp(22px,3.5vw,32px)}
+.home-submission-main>p:not(.eyebrow){max-width:480px;color:#aeb2bf;font-size:12px;line-height:1.9;margin:0 0 18px}
+.home-submission-guide{padding-left:24px;border-left:1px solid #39313e}
+.home-submission-guide h3{margin:0 0 12px;font-size:15px}
+.home-submission-guide ol{margin:0;padding-left:20px;color:#c0c1ca;font-size:11px;line-height:1.85}
+.home-submission-guide li{padding:0 0 5px 3px}
+.home-submission-guide>p{margin:9px 0;color:#8f95a4;font-size:10px;line-height:1.8}
+.home-submission-email{display:block;margin-top:12px;color:#f17b89;font:11px var(--mono);overflow-wrap:anywhere;text-decoration:none}
+.home-submission-email:hover{color:white;text-decoration:underline}
+.home-submission-more{display:inline-block;margin-top:13px;color:#b8a7ff;font:9px var(--mono);letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #55466e;padding-bottom:3px}
+.home-submission-more:hover{color:white}
+@media(max-width:700px){.home-submission{margin:16px 14px 0;grid-template-columns:1fr;gap:20px;padding:21px}.home-submission-guide{padding:18px 0 0;border-left:0;border-top:1px solid #39313e}}
