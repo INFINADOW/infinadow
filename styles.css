@@ -164,3 +164,24 @@ footer small{font:9px var(--mono);color:#697080;letter-spacing:.12em}
   .terminal-form .primary-btn,.secret-form .primary-btn{flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+.submission-alt{display:inline-block;margin:13px 0 0 12px;color:#b8a7ff;font:10px var(--mono);text-decoration:none;border-bottom:1px solid #55466e;padding-bottom:3px}
+.submission-guide{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.submission-guide h4{font:10px var(--mono);letter-spacing:.18em;color:#f17b89;margin:0 0 14px}
+.submission-guide ol{margin:0;padding-left:22px;color:#b7bac5;font-size:11px;line-height:1.9}
+.submission-guide li{padding:0 0 10px 5px}
+.submission-guide li b{color:#f0edf3}
+.submission-address{margin:16px 0 0;font:10px var(--mono);color:#9297a5;overflow-wrap:anywhere}
+.submission-address a,.contact-card a,.footer-contact a{color:#f17b89;text-decoration:none}
+.submission-address a:hover,.contact-card a:hover,.footer-contact a:hover{color:white;text-decoration:underline}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.about-card{padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#141720,#0d0f15)}
+.about-card>span{font:9px var(--mono);letter-spacing:.15em;color:var(--red)}
+.about-card h3{margin:13px 0 8px}
+.about-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.contact-card{margin-top:26px;padding:24px;border:1px solid #59415f;border-left:3px solid var(--violet);background:linear-gradient(110deg,#1a1725,#101219)}
+.contact-card h3{margin:10px 0}
+.contact-card>a{font:12px var(--mono);overflow-wrap:anywhere}
+.footer-contact{margin:12px auto 0;font:10px var(--mono);overflow-wrap:anywhere}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}.submission-alt{margin-left:0;display:block;width:max-content}.submission-guide ol{padding-left:19px}}
