@@ -118,7 +118,7 @@ visitor@infinadow:~$</div>
         <button class="document" data-document="project"><span>FILE 003 / PROJECT</span><b>Project Infinadow</b><small>Концепция фанатской вселенной ↗</small></button>
         <button class="document" data-document="encounter"><span>FILE 004 / INCIDENT</span><b>Unknown Encounter</b><small>Запись вымышленного события ↗</small></button>
       </div>
-      <article class="document-view" id="document-view" hidden>
+      <article class="document-view" id="document-view" role="dialog" aria-modal="true" aria-labelledby="document-title" hidden>
         <div class="document-view-head"><span class="eyebrow" id="document-code"></span><button id="close-document">ЗАКРЫТЬ ✕</button></div>
         <h3 id="document-title"></h3><p class="muted" id="document-body"></p>
         <p class="eyebrow">INFINADOW ARCHIVE / FAN PROJECT</p>
@@ -127,7 +127,7 @@ visitor@infinadow:~$</div>
 
     <section class="page content" id="gallery">
       <p class="eyebrow">VISUAL COLLECTION</p><h2>Галерея</h2>
-      <p class="muted">Пока здесь авторские CSS-концепты. Позже заменим их твоими рисунками и фотографиями коллекции.</p>
+      <p class="muted">Визуальная подборка персонажей, символов и материалов вселенной INFINADOW.</p>
       <div class="filters">
         <button class="filter active" data-filter="all">ВСЁ</button><button class="filter" data-filter="shadow">SHADOW</button>
         <button class="filter" data-filter="infinite">INFINITE</button><button class="filter" data-filter="duo">DUO</button>
@@ -140,7 +140,6 @@ visitor@infinadow:~$</div>
         <div class="gallery-tile infinite-art" data-kind="infinite"><span>PHANTOM RUBY</span></div>
         <div class="gallery-tile duo-art" data-kind="duo"><span>ALLIANCE</span></div>
       </div>
-      <div class="upload-note"><b>Добавление настоящих артов</b><p class="muted">Для публикации изображений положи файлы в папку <code>assets</code> и добавь их в разметку галереи. Инструкция есть в README.</p></div>
     </section>
 
     <section class="page content" id="classified">
