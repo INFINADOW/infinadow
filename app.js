@@ -112,24 +112,3 @@ async function loadVisitorCount() {
   }
 }
 loadVisitorCount();
-
- 
-// Gallery artwork lightbox
-const lightbox = document.getElementById("art-lightbox");
-const lightboxImage = document.getElementById("lightbox-image");
-const lightboxTitle = document.getElementById("lightbox-title");
-document.querySelectorAll("[data-art-src]").forEach(tile => {
-  tile.addEventListener("click", () => {
-    lightboxImage.src = tile.dataset.artSrc;
-    lightboxImage.alt = tile.querySelector("img")?.alt || tile.dataset.artTitle;
-    lightboxTitle.textContent = tile.dataset.artTitle || "INFINADOW ARCHIVE";
-    lightbox.hidden = false;
-  });
-});
-function closeLightbox() {
-  lightbox.hidden = true;
-  lightboxImage.removeAttribute("src");
-}
-document.getElementById("close-lightbox").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
-document.addEventListener("keydown", event => { if (event.key === "Escape" && !lightbox.hidden) closeLightbox(); });
