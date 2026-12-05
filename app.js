@@ -78,19 +78,24 @@ document.getElementById("secret-form").addEventListener("submit", event => {
 });
 
 
-// Public page-view counter. One hit per browser tab session; refreshes read the total only.
+// Unique-browser counter. A browser is counted once, even after refreshes or later visits.
+// This is an approximate unique-visitor count, not a count of verified individual people.
 const visitorCount = document.getElementById("visitor-count");
-const visitorSessionKey = "infinadow_counter_session_v1";
+const visitorStorageKey = "infinadow_unique_visitor_v2";
 async function loadVisitorCount() {
   if (!visitorCount) return;
   const base = "https://abacus.jasoncameron.dev";
-  const namespace = "infinadow-m627jygzch-pixel";
-  const key = "homepage-visits";
+  // A new namespace/key starts the public counter from zero.
+  const namespace = "infinadow-m627jygzch-pixel-v2";
+  const key = "unique-browsers";
   try {
-    let alreadyCounted = false;
+    let alreadyCounted;
     try {
-      alreadyCounted = sessionStorage.getItem(visitorSessionKey) === "1";
-    } catch (_) {}
+      alreadyCounted = localStorage.getItem(visitorStorageKey) === "1";
+    } catch (_) {
+      // If persistent storage is blocked, do not inflate the counter.
+      throw new Error("Persistent browser storage unavailable");
+    }
     const action = alreadyCounted ? "get" : "hit";
     const response = await fetch(`${base}/${action}/${namespace}/${key}`, {
       method: "GET",
@@ -101,9 +106,7 @@ async function loadVisitorCount() {
     const data = await response.json();
     const total = Number(data.value);
     if (!Number.isFinite(total)) throw new Error("Invalid counter response");
-    if (!alreadyCounted) {
-      try { sessionStorage.setItem(visitorSessionKey, "1"); } catch (_) {}
-    }
+    if (!alreadyCounted) localStorage.setItem(visitorStorageKey, "1");
     visitorCount.textContent = new Intl.NumberFormat("ru-RU").format(total);
   } catch (_) {
     visitorCount.textContent = "UNAVAILABLE";
