@@ -78,35 +78,42 @@ document.getElementById("secret-form").addEventListener("submit", event => {
 });
 
 
-// Unique-browser counter. A browser is counted once, even after refreshes or later visits.
-// This is an approximate unique-visitor count, not a count of verified individual people.
+// Unique-browser counter. This counts browsers, not verified individual people.
+// The site owner can permanently exclude their browser with ?counter=off.
 const visitorCount = document.getElementById("visitor-count");
 const visitorStorageKey = "infinadow_unique_visitor_v2";
+const visitorOptOutKey = "infinadow_counter_owner_optout_v1";
+
 async function loadVisitorCount() {
   if (!visitorCount) return;
   const base = "https://abacus.jasoncameron.dev";
-  // A new namespace/key starts the public counter from zero.
   const namespace = "infinadow-m627jygzch-pixel-v2";
   const key = "unique-browsers";
+
   try {
-    let alreadyCounted;
-    try {
-      alreadyCounted = localStorage.getItem(visitorStorageKey) === "1";
-    } catch (_) {
-      // If persistent storage is blocked, do not inflate the counter.
-      throw new Error("Persistent browser storage unavailable");
+    // Opening the opt-out URL saves the exclusion for future visits on this browser.
+    if (new URLSearchParams(window.location.search).get("counter") === "off") {
+      localStorage.setItem(visitorOptOutKey, "1");
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
-    const action = alreadyCounted ? "get" : "hit";
+
+    const ownerOptedOut = localStorage.getItem(visitorOptOutKey) === "1";
+    const alreadyCounted = localStorage.getItem(visitorStorageKey) === "1";
+    const shouldCount = !ownerOptedOut && !alreadyCounted;
+    const action = shouldCount ? "hit" : "get";
+
     const response = await fetch(`${base}/${action}/${namespace}/${key}`, {
       method: "GET",
       mode: "cors",
       cache: "no-store"
     });
     if (!response.ok) throw new Error("Counter service unavailable");
+
     const data = await response.json();
     const total = Number(data.value);
     if (!Number.isFinite(total)) throw new Error("Invalid counter response");
-    if (!alreadyCounted) localStorage.setItem(visitorStorageKey, "1");
+
+    if (shouldCount) localStorage.setItem(visitorStorageKey, "1");
     visitorCount.textContent = new Intl.NumberFormat("ru-RU").format(total);
   } catch (_) {
     visitorCount.textContent = "UNAVAILABLE";
