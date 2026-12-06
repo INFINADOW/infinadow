@@ -201,3 +201,12 @@ footer small{font:9px var(--mono);color:#697080;letter-spacing:.12em}
 .home-submission-more{display:inline-block;margin-top:13px;color:#b8a7ff;font:9px var(--mono);letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #55466e;padding-bottom:3px}
 .home-submission-more:hover{color:white}
 @media(max-width:700px){.home-submission{margin:16px 14px 0;grid-template-columns:1fr;gap:20px;padding:21px}.home-submission-guide{padding:18px 0 0;border-left:0;border-top:1px solid #39313e}}
+
+
+/* Friendly submission review timeline */
+.submission-timing{display:flex;flex-direction:column;gap:6px;max-width:480px;margin:18px 0 20px;padding:14px 16px;border:1px solid #55466e;border-left:3px solid var(--violet);background:linear-gradient(110deg,#201b30,#12131c)}
+.submission-timing-label{font:9px var(--mono);letter-spacing:.16em;color:#b8a7ff}
+.submission-timing strong{font-size:14px;color:#f4f0ff}
+.submission-timing>span:last-child,.submission-timing-note{font-size:10px;line-height:1.8;color:#aeb0bf}
+.submission-timing-note{margin:16px 0 8px;padding:12px 14px;border:1px solid #55466e;background:#171523}
+.submission-timing-note b{font:9px var(--mono);letter-spacing:.1em;color:#c2b2ff}
